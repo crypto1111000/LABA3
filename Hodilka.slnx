@@ -1,0 +1,4 @@
+﻿<Solution>
+  <Project Path="Hodilka/Hodilka.csproj" />
+  <Project Path="Hodilka.Tests/Hodilka.Tests.csproj" />
+</Solution>
