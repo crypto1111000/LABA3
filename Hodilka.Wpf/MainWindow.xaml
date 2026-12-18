@@ -1,0 +1,37 @@
+<Window x:Class="Hodilka.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ходилка «Такси»" Width="1050" Height="560" MinWidth="900" MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        Loaded="Window_Loaded" Closing="Window_Closing">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="300" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Игровое поле: клетки и фишки добавляет BoardPainter -->
+        <Grid x:Name="BoardGrid" Grid.Row="0" Grid.Column="0" Margin="0,0,10,0" />
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,8,10,0" TextWrapping="Wrap" Foreground="DimGray"
+                   Text="Зелёная клетка - вперёд, красная - назад, оранжевая - пропуск ходов. Кружки - фишки игроков." />
+
+        <!-- Правая панель: игроки, кнопки и журнал ходов -->
+        <DockPanel Grid.Row="0" Grid.RowSpan="2" Grid.Column="1">
+            <TextBlock DockPanel.Dock="Top" Text="Игроки" FontSize="16" FontWeight="Bold" />
+            <StackPanel x:Name="PlayersPanel" DockPanel.Dock="Top" Margin="0,5,0,10" />
+
+            <Button x:Name="RollButton" DockPanel.Dock="Top" Height="40" FontSize="15"
+                    Content="Бросить кубик" Click="RollButton_Click" />
+            <Button DockPanel.Dock="Top" Height="30" Margin="0,5,0,10"
+                    Content="Новая игра" Click="NewGameButton_Click" />
+
+            <TextBlock DockPanel.Dock="Top" Text="Ходы (последний сверху)" FontSize="16" FontWeight="Bold" />
+            <ListBox x:Name="LogList" Margin="0,5,0,0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+        </DockPanel>
+    </Grid>
+</Window>
